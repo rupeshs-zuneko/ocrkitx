@@ -1,0 +1,80 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ocrkitx"
+version = "0.1.0"
+description = "Offline hybrid OCR SDK for structured document extraction."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+  { name = "OCRKitX Contributors" }
+]
+license = { file = "LICENSE" }
+keywords = ["ocr", "pdf", "invoice", "bank-statement", "document-extraction", "paddleocr", "tesseract"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Office/Business",
+  "Topic :: Scientific/Engineering :: Image Recognition",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = [
+  "Pillow>=10.0.0",
+  "pytesseract>=0.3.10",
+]
+
+[project.urls]
+Homepage = "https://github.com/OCRKitX/ocrkitx"
+Documentation = "https://github.com/OCRKitX/ocrkitx#readme"
+Issues = "https://github.com/OCRKitX/ocrkitx/issues"
+
+[project.scripts]
+ocrkitx = "ocrkitx.cli:main"
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0",
+  "build>=1.2.0",
+  "twine>=5.0.0",
+]
+image = [
+  "opencv-python>=4.6,<4.7",
+]
+pdf = [
+  "pdf2image>=1.17.0",
+  "pdfplumber>=0.11.0",
+]
+table = [
+  "camelot-py[cv]>=0.11.0",
+]
+paddle = [
+  "paddleocr>=2.7,<2.8",
+  "paddlepaddle>=2.6,<3.0",
+]
+easyocr = [
+  "easyocr>=1.7.0",
+]
+all = [
+  "opencv-python>=4.6,<4.7",
+  "pdf2image>=1.17.0",
+  "pdfplumber>=0.11.0",
+  "camelot-py[cv]>=0.11.0",
+  "paddleocr>=2.7,<2.8",
+  "paddlepaddle>=2.6,<3.0",
+  "easyocr>=1.7.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.setuptools.packages.find]
+include = ["ocrkitx*"]

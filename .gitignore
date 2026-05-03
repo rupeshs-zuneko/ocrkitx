@@ -1,0 +1,48 @@
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Build and packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+
+# Local OCR/model caches
+.ocrkitx_paddlex_cache/
+.paddleocr/
+inference_results/
+log_output/
+output/
+
+# Local test/demo files with private document data
+invoice*.pdf
+invoice*.png
+statement*.pdf
+statement*.png
+test_ocrkitx.py
+txt.json
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Environment and secrets
+.env
+.env.*
+*.log
